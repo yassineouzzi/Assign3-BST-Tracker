@@ -258,21 +258,45 @@ public class BSTree implements BSTreeADT, Serializable
     // Iterators: implemented by Person 2 (in-order, pre-order, post-order).
     // -----------------------------------------------------------------------
 
+    /**
+     * Returns an iterator in ascending order.
+     *
+     * @return the in-order iterator
+     */
     @Override
     public Iterator inorderIterator()
     {
-        throw new UnsupportedOperationException( "Person 2: in-order iterator not implemented yet." );
+        return new BSTIterator(
+            root,
+            BSTIterator.TraversalOrder.INORDER
+        );
     }
 
+    /**
+     * Returns an iterator that visits the root first.
+     *
+     * @return the pre-order iterator
+     */
     @Override
     public Iterator preorderIterator()
     {
-        throw new UnsupportedOperationException( "Person 2: pre-order iterator not implemented yet." );
+        return new BSTIterator(
+            root,
+            BSTIterator.TraversalOrder.PREORDER
+        );
     }
 
+    /**
+     * Returns an iterator that visits the root last.
+     *
+     * @return the post-order iterator
+     */
     @Override
     public Iterator postorderIterator()
     {
-        throw new UnsupportedOperationException( "Person 2: post-order iterator not implemented yet." );
+        return new BSTIterator(
+            root,
+            BSTIterator.TraversalOrder.POSTORDER
+        );
     }
 }
